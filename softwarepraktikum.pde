@@ -34,38 +34,3 @@ void draw() {
         spieler1.funktion();
     }
 }
-
-void keyPressed() {
-
-    if (keyCode == CONTROL) {
-        exitGame();
-    }
-
-    if (phase == 1) {
-        if (key == ' ') {
-            phase = 2;
-        }
-    } 
-        
-    else if (phase == 2) {
-        spieler1.tasteAn(keyCode);
-    }
-}
-
-void keyReleased() {
-    if (phase == 1) {
-
-    } 
-        
-    else if (phase == 2) {
-        spieler1.tasteAus(keyCode);
-    }
-}
-
-
-// Exit Game
-
-void exitGame() {
-    launch("/home/pi/SOPRA/gameStart/application.linux-armv6hf/gameStart");
-    exit();
-}
