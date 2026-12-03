@@ -1,27 +1,25 @@
 class Spieler {
-    float xpos;
-    float ypos;
+    PVector pos;
 
     boolean links = false;
     boolean rechts = false;
     
     Spieler() {
-        xpos = width/2;
-        ypos = height-50;
+        pos = new PVector(width/2,height-50);
     }
 
     void display() {
         fill(255);
-        rect(xpos,ypos,100,10);
+        rect(pos.x,pos.y,100,10);
     }
 
     void funktion() {
         if (links == true) {
-            xpos -= 10;
+            pos.x -= 10;
         }
 
         if (rechts == true) {
-            xpos += 10;
+            pos.x += 10;
         }
     }
 
