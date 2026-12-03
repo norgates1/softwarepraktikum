@@ -1,31 +1,24 @@
 class Ball {
-    float xpos;
-    float ypos;
-
-    float xv;
-    float yv;
+    PVector pos;
+    PVector vel;
 
     float radius;
 
     Ball(float x, float y) {
-        xpos = x;
-        ypos = y;
-
-        xv = 0;
-        yv = 0;
+        pos = new PVector(x,y);
+        vel = new PVector(0,0);
 
         radius = 10;
     }
 
     void display() {
         fill(255,200,0);
-        ellipse(xpos,ypos,radius*2,radius*2);
+        ellipse(pos.x,pos.y,radius*2,radius*2);
     }
 
     void funktion() {
-        yv += 0.05;
+        vel.y += 0.05;
 
-        xpos += xv;
-        ypos += yv;
+        pos = PVector.add(pos,vel);
     }
 }
